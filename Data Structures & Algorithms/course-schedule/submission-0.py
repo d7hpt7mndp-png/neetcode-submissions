@@ -1,0 +1,33 @@
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        # map each course to prereq list
+        preMap = { i:[] for i in range(numCourses)}
+        for crs, pre in prerequisites: # course, prerequisit
+            preMap[crs].append(pre)
+
+        # visitSet = all courses along the curr DFS path
+        visitSet = set()
+        def dfs(crs):
+            if crs in visitSet: # a loop of crs cannot be completed
+                return False
+            if preMap[crs] == []:
+                return True
+
+            visitSet.add(crs)
+            for pre in preMap[crs]:
+                if not dfs(pre): return False
+
+            visitSet.remove(crs)
+            preMap[crs] = []
+
+            return True
+
+        for crs in range(numCourses): # for every course we have, bc courses might not be fully connected
+            if not dfs(crs): return False 
+        return True
+
+
+
+
+
+
